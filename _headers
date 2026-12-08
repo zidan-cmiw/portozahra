@@ -1,0 +1,20 @@
+# Cloudflare Pages headers (dipakai otomatis kalau di-deploy ke Cloudflare Pages;
+# file ini diabaikan GitHub Pages, jadi aman untuk dua-duanya)
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+/assets/*
+  Cache-Control: public, max-age=604800
+
+/css/*
+  Cache-Control: public, max-age=3600
+
+/js/*
+  Cache-Control: public, max-age=3600
+
+/README.md
+  Content-Type: text/plain; charset=utf-8
