@@ -1,0 +1,498 @@
+/* ==========================================================================
+   Zahra — Portfolio site shell
+   The slide artwork itself lives in css/slides.css (generated from the deck).
+   ========================================================================== */
+
+:root {
+  --blue: #0958A7;
+  --blue-deep: #06407c;
+  --blue-soft: #eaf2fb;
+  --blue-line: #dbe8f6;
+  --ink: #12344f;
+  --muted: #6a84a0;
+  --paper: #f2f7fc;
+  --white: #fff;
+  --radius: 18px;
+  --topbar-h: 78px;
+  --rail-h: 54px;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 620px at 82% -12%, #e2eefb 0%, rgba(242, 247, 252, 0) 62%),
+    radial-gradient(900px 520px at 4% 104%, #e6f1fb 0%, rgba(242, 247, 252, 0) 58%),
+    var(--paper);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+img { border: 0; }
+a { color: inherit; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 200;
+  top: 10px;
+  left: 50%;
+  translate: -50% -160%;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: translate .25s var(--ease);
+}
+.skip-link:focus-visible { translate: -50% 0; }
+
+/* --------------------------------------------------------------------------
+   Top bar
+   -------------------------------------------------------------------------- */
+.topbar {
+  position: relative;
+  z-index: 20;
+  flex: 0 0 auto;
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 clamp(18px, 3vw, 40px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--blue);
+  flex: 0 0 auto;
+}
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  display: block;
+  transition: transform .6s var(--ease);
+}
+.brand:hover .brand-mark { transform: rotate(72deg); }
+.brand-text {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.brand-text em {
+  font-style: normal;
+  color: #7fadd8;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline: auto;
+  padding: 5px;
+  border: 1px solid var(--blue-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .82);
+  box-shadow: 0 12px 28px -22px rgba(9, 88, 167, .55);
+  backdrop-filter: blur(6px);
+}
+
+.tab {
+  position: relative;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #476581;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .18s, background-color .18s;
+}
+.tab:hover { background: #eff6fd; color: var(--blue); }
+.tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.tab[aria-current="page"] {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 10px 18px -12px rgba(9, 88, 167, .85);
+}
+
+.deck-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.nav-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--blue-line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .9);
+  color: var(--blue);
+  cursor: pointer;
+  transition: background-color .18s, color .18s, border-color .18s, transform .18s;
+}
+.nav-btn svg { width: 19px; height: 19px; }
+.nav-btn:hover:not(:disabled) {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.nav-btn:active:not(:disabled) { transform: translateY(0); }
+.nav-btn:disabled { opacity: .38; cursor: default; }
+.nav-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.counter {
+  margin: 0;
+  min-width: 62px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: #93a8bd;
+  font-variant-numeric: tabular-nums;
+}
+.counter-now { color: var(--blue); font-size: 14px; }
+.counter-sep { padding: 0 3px; }
+
+/* --------------------------------------------------------------------------
+   Stage
+   -------------------------------------------------------------------------- */
+.stage-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 2px clamp(14px, 3.2vw, 52px) 6px;
+}
+
+.stage {
+  position: relative;
+  width: 1600px;
+  height: 900px;
+  max-width: 100%;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow:
+    0 40px 80px -48px rgba(9, 60, 110, .55),
+    0 6px 22px -14px rgba(9, 60, 110, .28);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.deck {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1920px;
+  height: 1080px;
+  transform: scale(var(--scale, .8333));
+  transform-origin: top left;
+  background: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   Slides
+   -------------------------------------------------------------------------- */
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #fff;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity .48s var(--ease),
+    translate .55s var(--ease),
+    visibility 0s linear .55s;
+}
+.deck[data-dir="next"] .slide { translate: 46px 0; }
+.deck[data-dir="prev"] .slide { translate: -46px 0; }
+.deck .slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  z-index: 1;
+  transition:
+    opacity .5s var(--ease),
+    translate .6s var(--ease),
+    visibility 0s;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+/* Generated elements are absolutely positioned by css/slides.css */
+.scene > .el {
+  position: absolute;
+  display: block;
+  margin: 0;
+}
+
+/* stagger only the small text blocks — keeping large artwork out of animated
+   compositor layers avoids paint-order glitches in some browsers */
+.slide.is-active .scene > :is(div, h2, h3, a) {
+  animation: rise .72s var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 14ms);
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 22px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* text elements */
+.scene > :is(div, h1, h2, h3, h4, p, a) {
+  white-space: normal;
+}
+.scene > .el > p:first-child { margin-top: 0; }
+.scene > .el > p:last-child { margin-bottom: 0; }
+.scene .el p { margin: 0 0 0 0; }
+.scene .el img { display: block; }
+.scene .el svg { display: block; width: 100%; height: 100%; }
+
+/* contact / project links keep the deck styling but become interactive */
+a.el[href],
+.scene h2 a,
+.scene h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: .045em;
+  text-underline-offset: .06em;
+}
+a.el[href]:hover,
+a.el[href]:focus-visible,
+.scene h2 a:hover,
+.scene h3 a:hover { opacity: .82; }
+a.el[href]:focus-visible,
+.scene h2 a:focus-visible,
+.scene h3 a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; border-radius: 3px; opacity: 1; }
+
+/* --------------------------------------------------------------------------
+   Bottom rail
+   -------------------------------------------------------------------------- */
+.rail {
+  flex: 0 0 auto;
+  height: var(--rail-h);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 clamp(20px, 4vw, 64px) 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.rail-section {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 220px;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #7d96ad;
+}
+.rail-section #rail-name { color: var(--blue); }
+.rail-sub { letter-spacing: .08em; color: #9fb3c6; }
+.rail-sub:empty { display: none; }
+
+.dots {
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 18px;
+}
+.dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #c3d5e7;
+  cursor: pointer;
+  transition: width .3s var(--ease), background-color .2s;
+}
+.dots button:hover { background: #8fb0d0; }
+.dots button[aria-current="true"] {
+  width: 22px;
+  border-radius: 999px;
+  background: var(--blue);
+}
+.dots button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.dots:empty { display: none; }
+
+.rail-hint {
+  margin: 0;
+  min-width: 200px;
+  text-align: right;
+  color: #9fb3c6;
+}
+.rail-hint kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 20px;
+  margin: 0 2px;
+  padding: 0;
+  border: 1px solid var(--blue-line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--blue);
+  vertical-align: -4px;
+}
+.rail-hint kbd svg { width: 11px; height: 11px; }
+
+.noscript {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0;
+  padding: 12px 20px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  z-index: 100;
+}
+
+/* --------------------------------------------------------------------------
+   No-JS fallback: show every slide stacked
+   -------------------------------------------------------------------------- */
+html.no-js body { overflow: auto; }
+html.no-js .topbar,
+html.no-js .rail { display: none; }
+html.no-js .stage-wrap { display: block; padding: 24px; }
+html.no-js .stage { width: min(100%, 1280px); height: auto; aspect-ratio: 16 / 9; margin: 0 auto 24px; }
+html.no-js .deck { position: relative; transform: none; width: 100%; height: 100%; }
+html.no-js .slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  visibility: visible;
+  margin-bottom: 24px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+html.no-js .slide .scene { transform: scale(calc(100% / 1920 * 100)); }
+
+/* --------------------------------------------------------------------------
+   Responsive: hide chrome that does not fit
+   -------------------------------------------------------------------------- */
+@media (max-height: 760px) {
+  :root { --topbar-h: 66px; --rail-h: 42px; }
+  .rail { font-size: 11px; }
+}
+
+@media (max-width: 1180px) {
+  .tab { padding: 8px 11px; font-size: 12.5px; }
+  .brand-text { font-size: 19px; }
+  .rail-section { min-width: 0; }
+  .rail-hint { display: none; }
+}
+
+@media (max-width: 1000px) {
+  .topbar { gap: 12px; }
+  .brand-text { display: none; }
+  .tabs {
+    gap: 0;
+    padding: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { padding: 7px 10px; font-size: 12px; }
+  .counter { min-width: 0; font-size: 11px; }
+  .counter-now { font-size: 12px; }
+  .nav-btn { width: 34px; height: 34px; }
+  .nav-btn svg { width: 16px; height: 16px; }
+  .rail-section { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Screenshot mode (headless visual QA): index.html?shot=5
+   -------------------------------------------------------------------------- */
+html.shot body { overflow: hidden; background: #fff; }
+html.shot .topbar,
+html.shot .rail,
+html.shot .skip-link { display: none; }
+html.shot .stage-wrap { display: block; padding: 0; }
+html.shot .stage {
+  width: 1920px !important;
+  height: 1080px !important;
+  max-width: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+html.shot .deck { transform: none; }
+html.shot .slide {
+  transition: none;
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+}
+html.shot .scene > .el { animation: none !important; }
+html.shot .slide.is-active .scene > .el { animation: none; }
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: .001ms !important;
+  }
+  .slide { display: none; }
+  .slide.is-active { display: block; }
+}
