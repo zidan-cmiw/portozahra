@@ -1,5 +1,7 @@
 # Portfolio — Zahra Rokhadatul Aisy Ramadhani
 
+🌐 **Live:** <https://zidan-cmiw.github.io/portozahra/>
+
 Website portofolio yang dibuat dari deck **`Portofolio Desain Zahra.pptx`**.
 Tiap slide di deck menjadi halaman web dengan desain yang mengikuti PPT-nya
 (tata letak, warna, foto, ikon, dan tipografi Poppins), lalu dilengkapi
@@ -16,9 +18,16 @@ Halaman Projects di HP: ![Mobile projects](preview/mobile-projects.png)
 
 ## Cara membuka
 
-Klik dua kali **`index.html`** — tidak butuh server, build step, atau internet.
-Font Poppins ditanam langsung di CSS dan semua gambar bersifat lokal, jadi
-website tetap tampil benar walaupun dibuka langsung dari folder (`file://`).
+**Online:** buka <https://zidan-cmiw.github.io/portozahra/> (sudah aktif).
+
+**Offline / lokal:** klik dua kali **`index.html`** — tidak butuh server, build
+step, atau internet. Font Poppins ditanam langsung di CSS dan semua gambar
+bersifat lokal, jadi website tetap tampil benar walaupun dibuka langsung dari
+folder (`file://`).
+
+Website ini di-host dengan GitHub Pages dari branch `main` folder root repo
+<https://github.com/zidan-cmiw/portozahra>. Setiap kali ada commit baru ke
+`main`, Pages otomatis rebuild (± 1 menit).
 
 Untuk versi online, upload seluruh folder ini ke hosting statis apa pun
 (GitHub Pages, Netlify, Vercel, cPanel, dll.) — tidak ada konfigurasi khusus.
